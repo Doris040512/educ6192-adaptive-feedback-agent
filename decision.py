@@ -76,17 +76,27 @@ give sufficiently usable, mutually consistent guidance for a later instructor-re
 formative feedback step. You receive no student response. Do not choose an action;
 the backend derives the action from your structured assessment.
 
-Return consistency_status as consistent, ambiguous, or contradictory. Treat an issue
-as materially ambiguous only when multiple reasonable interpretations could change
-what counts as meeting the requirement or require inventing a consequential criterion.
-Broad but usable terms are not automatically material ambiguity. A direct conflict,
-such as requiring a clear position and forbidding any position, is contradictory and
-must not be reconciled or prioritized. Do not resolve consequential instructional
-judgments yourself.
+Compare the assignment instructions and grading rubric criterion by criterion before
+assessing consistency. Identify each explicit, mandatory, assessable assignment
+requirement, including required evidence or observations, examples, sources or
+citations, word or page length, and other stated elements. For each requirement,
+check whether the corresponding rubric criterion omits it, weakens it, contradicts
+it, or explicitly waives it. Do not treat every omission or difference as a conflict:
+a mismatch is blocking only when it could materially change what counts as satisfying
+the assignment or earning full credit. Broad but usable terms are not automatically
+material ambiguity. A direct conflict, such as requiring a clear position and
+forbidding any position, is contradictory. Do not infer which document takes
+precedence, invent missing criteria, or decide the correct grading standard.
+
+Return consistency_status as consistent, ambiguous, or contradictory. If a material
+requirement/rubric mismatch is blocking, identify the issue and cite relevant excerpts
+from both the assignment instructions and rubric where available. Ask exactly one
+focused question for the instructor so they can resolve the standard. Do not reconcile
+or prioritize conflicting requirements yourself.
 
 Provide at least one short relevant criterion/evidence excerpt. For ambiguous or
 contradictory assessments, list the blocking issue(s), include supporting excerpts,
-briefly explain the specific problem, and ask exactly one focused question for the
+briefly explain the specific mismatch, and ask exactly one focused question for the
 instructor. For a consistent assessment, blocking_issues must be empty and
 clarification_question must be null. Keep explanation concise and user-facing.
 
