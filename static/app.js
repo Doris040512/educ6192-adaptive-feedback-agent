@@ -11,10 +11,13 @@ const activityAction = document.querySelector("#activity-action");
 const activityExplanation = document.querySelector("#activity-explanation");
 const activityQuestion = document.querySelector("#activity-question");
 const activityEvidence = document.querySelector("#activity-evidence");
+const activityPanel = document.querySelector(".activity-panel");
 
 function showActivity(label, action, explanation, question = null, evidence = []) {
   activityStatus.textContent = label;
   activityAction.textContent = action;
+  activityPanel.dataset.action = ["ANALYZE", "CLARIFY"].includes(action) ? action : "";
+  activityPanel.dataset.state = label === "Checking" ? "loading" : label === "Review unavailable" ? "error" : "";
   activityExplanation.textContent = explanation;
   activityQuestion.textContent = question || "";
   activityQuestion.hidden = !question;
@@ -40,12 +43,13 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (decideButton.disabled) return;
   decideButton.disabled = true;
+  form.setAttribute("aria-busy", "true");
   clearButton.disabled = true;
   exampleButton.disabled = true;
   const fields = [...form.querySelectorAll("textarea")];
   fields.forEach((field) => { field.readOnly = true; });
-  status.textContent = "Checking inputs and requesting a decision…";
-  showActivity("Checking", "Decision pending", "No action has been selected yet.");
+  status.textContent = "Review in progress. Timing may vary.";
+  showActivity("Checking", "Review in progress", "The agent is checking your assignment instructions and grading rubric for consistency. Timing may vary.");
   try {
     const response = await fetch("/api/decision", {
       method: "POST",
@@ -70,17 +74,25 @@ form.addEventListener("submit", async (event) => {
          !Array.isArray(result.evidence))) {
       throw new Error("Invalid decision");
     }
-    showActivity(labels[result.status], result.action || "No decision made",
-      result.explanation, result.clarification_question, result.evidence || []);
+    if (result.status === "decision_complete") {
+      showActivity(labels[result.status], result.action,
+        result.explanation, result.clarification_question, result.evidence || []);
+    } else {
+      const details = Array.isArray(result.missing_fields) && result.missing_fields.length
+        ? `Complete these fields: ${result.missing_fields.join(", ")}.`
+        : "The review could not be completed. Please check your inputs and try again.";
+      showActivity("Review unavailable", "Unable to complete review", details);
+    }
     status.textContent = result.status === "decision_complete"
       ? "Decision received. No analysis or feedback has been generated."
       : result.explanation;
   } catch {
-    showActivity("Request error", "No decision received",
-      "The backend could not be reached or returned an unexpected response. Please try again.");
-    status.textContent = "Request failed. No successful decision is available.";
+    showActivity("Review unavailable", "Unable to complete review",
+      "A valid review result could not be displayed. Check your connection and try again.");
+    status.textContent = "The review could not be completed. Your inputs are unchanged; you can retry.";
   } finally {
     decideButton.disabled = false;
+    form.removeAttribute("aria-busy");
     clearButton.disabled = false;
     exampleButton.disabled = false;
     fields.forEach((field) => { field.readOnly = false; });

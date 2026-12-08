@@ -10,57 +10,56 @@
   </head>
   <body>
     <header class="topbar">
-      <a class="brand" href="/" aria-label="Adaptive Feedback home"><span class="brand-mark" aria-hidden="true">af</span> Adaptive Feedback</a>
-      <span class="version">EDUC 6192 <span aria-hidden="true">/</span> Assignment 4 · V2</span>
+      <a class="brand" href="/" aria-label="Adaptive Feedback home"><span class="brand-mark" aria-hidden="true">af</span><span class="brand-copy"><span class="brand-name">Adaptive Feedback</span><span class="brand-subtitle">Assessment Consistency Assistant</span></span></a>
+      <div class="header-context"><span class="workspace-label">Instructor Workspace</span><span class="project-label">EDUC 6192 · Final Project</span></div>
     </header>
 
     <main>
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">THE INSTRUCTOR WORKSPACE</p>
-        <h1 id="page-title">Thoughtful feedback starts here.</h1>
-        <p class="subtitle">Check whether assignment instructions and grading criteria are sufficiently clear and consistent before giving feedback.</p>
-        <p class="notice"><span class="status-dot" aria-hidden="true"></span><strong>Rubric consistency check.</strong> One API request assesses assignment and rubric consistency; the backend selects ANALYZE or CLARIFY. Feedback generation is not implemented. Use fictional practice text only.</p>
+        <p class="eyebrow">ASSESSMENT WORKSPACE</p>
+        <h1 id="page-title">Better assessments. Better feedback.</h1>
+        <p class="subtitle">Review your assignment and rubric for clarity and consistency before providing student feedback.</p>
+        <p class="notice"><span class="status-dot" aria-hidden="true"></span><span class="hero-scope">Assessment consistency only · Instructor retains final judgment</span><span class="hero-privacy">Feedback generation is not available. Use fictional practice text only.</span></p>
       </section>
 
       <div class="workspace">
         <section class="panel input-panel" aria-labelledby="input-title">
-          <div class="panel-heading"><div><p class="eyebrow">01 · CONTEXT</p><h2 id="input-title">Prepare your inputs</h2></div><span class="pill">Instructor input</span></div>
-          <p class="panel-description">Enter fictional assignment instructions and grading criteria. The app checks consistency; it does not evaluate student writing.</p>
+          <div class="panel-heading"><div><p class="eyebrow">01 · ASSESSMENT INPUT</p><h2 id="input-title">Prepare your assessment</h2></div></div>
+          <p class="panel-description">Enter your assignment instructions and grading rubric to check their consistency.</p>
           <form id="context-form">
             <div class="field">
               <label for="assignment">Assignment Instructions</label>
               <p id="assignment-help" class="field-help">Describe the task, learning goals, and expectations.</p>
-              <textarea id="assignment" name="assignment" rows="5" maxlength="20000" aria-describedby="assignment-help" placeholder="What have students been asked to do?"></textarea>
+              <textarea id="assignment" name="assignment" rows="5" maxlength="20000" aria-describedby="assignment-help" placeholder="Paste your assignment instructions here..."></textarea>
             </div>
             <div class="field">
               <label for="rubric">Grading Rubric</label>
-              <p id="rubric-help" class="field-help">Include the criteria that should inform feedback.</p>
-              <textarea id="rubric" name="rubric" rows="5" maxlength="20000" aria-describedby="rubric-help" placeholder="Add the assessment criteria and descriptors…"></textarea>
+              <p id="rubric-help" class="field-help">Include the criteria students will be assessed against.</p>
+              <textarea id="rubric" name="rubric" rows="5" maxlength="20000" aria-describedby="rubric-help" placeholder="Paste your grading rubric here..."></textarea>
             </div>
             <div class="field">
               <label for="student-response">Student Response</label>
-              <p id="response-help" class="field-help">Required for this V2 form, but <strong>not analyzed or sent to OpenAI</strong>. Enter fictional, non-identifying practice text only.</p>
+              <p id="response-help" class="field-help">Not used in the assessment consistency check. Enter fictional, non-identifying practice text only.</p>
               <textarea id="student-response" name="student_response" rows="7" maxlength="20000" aria-describedby="response-help" placeholder="Paste fictional practice writing here…"></textarea>
             </div>
-            <div class="form-actions"><button id="decide-button" class="primary-button" type="submit" aria-describedby="generation-note">Check next action <span aria-hidden="true">↗</span></button><button id="load-example" class="text-button" type="button">Load example</button><button id="clear-inputs" class="text-button" type="button">Clear inputs</button></div>
+            <div class="form-actions"><button id="decide-button" class="primary-button" type="submit" aria-describedby="generation-note"><span class="button-label">Run Consistency Check</span><span class="button-loading" aria-hidden="true">Reviewing assessment...</span><span class="button-arrow" aria-hidden="true">↗</span></button><button id="clear-inputs" class="text-button" type="button">Clear inputs</button></div>
+            <section class="examples-section" aria-labelledby="examples-title"><h3 id="examples-title">Try a practice example</h3><p class="examples-description">Explore how the agent reviews different assessment scenarios.</p><button id="load-example" class="example-card" type="button"><span class="example-icon" aria-hidden="true">▤</span><span class="example-card-copy"><strong>Aligned Assessment</strong><span>A short position paragraph with matching criteria for reasons and organization.</span><span class="example-action">Load example</span></span></button><p class="examples-note">Loading an example does not initiate an API request. All examples use fictional practice content.</p></section>
             <p id="generation-note" class="field-help">Checking sends assignment instructions and grading rubric to OpenAI through the Python backend. Student Response is required by the existing form but is not sent to OpenAI or analyzed. No feedback is generated. The application does not save your inputs.</p>
             <p id="input-status" class="input-status" role="status" aria-live="polite"></p>
           </form>
         </section>
 
         <div class="output-column">
-          <section class="panel feedback-panel" aria-labelledby="feedback-title">
-            <div class="panel-heading"><div><p class="eyebrow">02 · FEEDBACK</p><h2 id="feedback-title">Feedback preview</h2></div><span class="pill muted">Placeholder</span></div>
-            <p class="panel-description">Not available in Version 2. The check below determines whether the assignment and rubric can support a later instructor-reviewed feedback step.</p>
-            <section class="feedback-section" aria-labelledby="strengths-title"><span class="section-symbol" aria-hidden="true">+</span><div><h3 id="strengths-title">Strengths</h3><p>Evidence-supported strengths will appear here when feedback generation is implemented.</p></div></section>
-            <section class="feedback-section" aria-labelledby="improvement-title"><span class="section-symbol" aria-hidden="true">↗</span><div><h3 id="improvement-title">Areas for Improvement</h3><p>Specific opportunities connected to the supplied rubric will appear here.</p></div></section>
-            <section class="feedback-section" aria-labelledby="steps-title"><span class="section-symbol" aria-hidden="true">→</span><div><h3 id="steps-title">Next Steps</h3><p>Prioritized, achievable revision suggestions will appear here.</p></div></section>
-            <div class="review-note"><strong>Instructor judgment stays central.</strong><p>Future feedback will be a draft for review. It should not assign grades or rewrite the student's response.</p></div>
+          <section class="panel activity-panel" aria-labelledby="activity-title">
+            <div class="panel-heading"><div><p class="eyebrow">02 · ASSESSMENT REVIEW</p><h2 id="activity-title">Agent Review</h2></div><span id="activity-status" class="pill muted">Not checked</span></div>
+            <p class="panel-description">Review the alignment between your assignment instructions and grading rubric.</p>
+            <div class="activity-empty" aria-live="polite" aria-atomic="true"><span class="activity-icon" aria-hidden="true">▤</span><div class="activity-copy"><h3 id="activity-action">Ready to review</h3><p id="activity-explanation">Enter your assignment instructions and grading rubric, then start the consistency check.</p><div id="activity-evidence" class="activity-evidence" hidden></div><p id="activity-question" class="activity-question" hidden></p></div></div>
+            <aside class="review-guide" aria-labelledby="review-guide-title"><h3 id="review-guide-title">What the agent checks</h3><ul><li>Alignment between instructions and rubric</li><li>Missing or ambiguous requirements</li><li>Conflicting assessment expectations</li></ul><p>The instructor retains final judgment.</p></aside>
           </section>
 
-          <section class="panel activity-panel" aria-labelledby="activity-title">
-            <div class="panel-heading"><div><p class="eyebrow">03 · PROCESS</p><h2 id="activity-title">Agent Activity</h2></div><span id="activity-status" class="pill muted">Not checked</span></div>
-            <div class="activity-empty" aria-live="polite" aria-atomic="true"><span class="activity-icon" aria-hidden="true">⋯</span><div><h3 id="activity-action">No decision requested</h3><p id="activity-explanation">Check the next action to request one agent decision. There is no autonomous loop.</p><div id="activity-evidence" class="activity-evidence" hidden></div><p id="activity-question" class="activity-question" hidden></p></div></div>
+          <section class="panel feedback-panel" aria-labelledby="feedback-title">
+            <div class="panel-heading"><div><p class="eyebrow">FUTURE</p><h2 id="feedback-title">Future feedback preview</h2></div></div>
+            <p class="future-feedback-note">Student feedback generation is not available in the current version.</p>
           </section>
         </div>
       </div>
