@@ -42,7 +42,7 @@ T06 = {
         "sufficient engagement and meaningful participation, even without specific "
         "observational evidence."
     ),
-    "student_response": "Fictional practice response for the required form field.",
+    "student_response": "Optional fictional practice response.",
 }
 T09 = {
     **COMPLETE,
@@ -242,6 +242,42 @@ class LocalDecisionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(submitted[0], submitted[1])
         self.assertNotIn("student_response", submitted[0])
 
+    async def test_student_response_is_optional_for_assessment_check(self):
+        captured = []
+        with patch.dict(os.environ, {"FEEDBACK_API_KEY": "offline-test-key"}), patch(
+            "decision.AsyncOpenAI", side_effect=lambda **_: FakeClient(assessment(), captured)
+        ):
+            for payload in (
+                {"assignment": COMPLETE["assignment"], "rubric": COMPLETE["rubric"]},
+                {**COMPLETE, "student_response": ""},
+                {**COMPLETE, "student_response": "   "},
+                COMPLETE,
+            ):
+                code, result = await select_action(DecisionInput(**payload))
+                self.assertEqual(code, 200)
+                self.assertEqual(result.action, "ANALYZE")
+        model_inputs = [json.loads(call["input"]) for call in captured]
+        self.assertTrue(all(item == model_inputs[0] for item in model_inputs))
+        self.assertTrue(all(set(item) == {"assignment", "rubric"} for item in model_inputs))
+
+    async def test_only_required_assessment_inputs_are_validated(self):
+        cases = (
+            ({"rubric": COMPLETE["rubric"]}, ["Assignment Instructions"]),
+            ({"assignment": COMPLETE["assignment"]}, ["Grading Rubric"]),
+            ({}, ["Assignment Instructions", "Grading Rubric"]),
+            ({"student_response": "Practice text."}, ["Assignment Instructions", "Grading Rubric"]),
+        )
+        with patch("decision.AsyncOpenAI", side_effect=AssertionError("Must not call LLM")):
+            for payload, expected_missing in cases:
+                response = await self.request(payload)
+                self.assertEqual(response.status_code, 422)
+                self.assertEqual(response.json()["missing_fields"], expected_missing)
+
+    async def test_optional_student_response_maximum_length_still_applies(self):
+        response = await self.request({**COMPLETE, "student_response": "x" * 20001})
+        self.assertEqual(response.status_code, 422)
+        self.assertEqual(response.json()["status"], "validation_error")
+
     async def test_reported_blocking_issue_cannot_result_in_analyze(self):
         inconsistent = assessment().model_copy(update={
             "blocking_issues": assessment("ambiguous").blocking_issues,
@@ -261,7 +297,7 @@ class LocalDecisionTests(unittest.IsolatedAsyncioTestCase):
         with patch("decision.AsyncOpenAI", side_effect=AssertionError("Must not call LLM")):
             response = await self.request({})
         self.assertEqual(response.json()["missing_fields"], [
-            "Assignment Instructions", "Grading Rubric", "Student Response",
+            "Assignment Instructions", "Grading Rubric",
         ])
 
     async def test_configuration_and_provider_errors_are_not_success(self):

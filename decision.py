@@ -11,7 +11,6 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 FIELD_NAMES = {
     "assignment": "Assignment Instructions",
     "rubric": "Grading Rubric",
-    "student_response": "Student Response",
 }
 
 

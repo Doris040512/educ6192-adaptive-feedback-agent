@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="An instructor workspace for rubric-aligned formative feedback. Assignment 4, Version 2 rubric check.">
     <title>Adaptive Feedback · Instructor workspace</title>
-    <link rel="stylesheet" href="/static/styles.css?v=20261208-1">
-    <script src="/static/app.js?v=20261208-1" defer></script>
+    <link rel="stylesheet" href="/static/styles.css?v=20261208-2">
+    <script src="/static/app.js?v=20261208-2" defer></script>
   </head>
   <body>
     <header class="topbar">
@@ -28,23 +28,23 @@
           <p class="panel-description">Enter your assignment instructions and grading rubric to check their consistency.</p>
           <form id="context-form">
             <div class="field">
-              <label for="assignment">Assignment Instructions</label>
+              <label for="assignment">Assignment Instructions <span class="required-indicator">Required</span></label>
               <p id="assignment-help" class="field-help">Describe the task, learning goals, and expectations.</p>
-              <textarea id="assignment" name="assignment" rows="5" maxlength="20000" aria-describedby="assignment-help" placeholder="Paste your assignment instructions here..."></textarea>
+              <textarea id="assignment" name="assignment" rows="4" maxlength="20000" aria-describedby="assignment-help" placeholder="Paste your assignment instructions here..."></textarea>
             </div>
             <div class="field">
-              <label for="rubric">Grading Rubric</label>
+              <label for="rubric">Grading Rubric <span class="required-indicator">Required</span></label>
               <p id="rubric-help" class="field-help">Include the criteria students will be assessed against.</p>
-              <textarea id="rubric" name="rubric" rows="5" maxlength="20000" aria-describedby="rubric-help" placeholder="Paste your grading rubric here..."></textarea>
+              <textarea id="rubric" name="rubric" rows="4" maxlength="20000" aria-describedby="rubric-help" placeholder="Paste your grading rubric here..."></textarea>
             </div>
-            <div class="field">
-              <label for="student-response">Student Response</label>
+            <details class="optional-response">
+              <summary><span>Student Response</span><span class="optional-indicator">Optional</span></summary>
               <p id="response-help" class="field-help">Not used in the assessment consistency check. Enter fictional, non-identifying practice text only.</p>
-              <textarea id="student-response" name="student_response" rows="7" maxlength="20000" aria-describedby="response-help" placeholder="Paste fictional practice writing here…"></textarea>
-            </div>
+              <textarea id="student-response" name="student_response" rows="4" maxlength="20000" aria-describedby="response-help" placeholder="Paste fictional practice writing here…"></textarea>
+            </details>
             <div class="form-actions"><button id="decide-button" class="primary-button" type="submit" aria-describedby="generation-note"><span class="button-label">Run Consistency Check</span><span class="button-loading" aria-hidden="true">Reviewing assessment...</span><span class="button-arrow" aria-hidden="true">↗</span></button><button id="clear-inputs" class="text-button" type="button">Clear inputs</button></div>
             <section class="examples-section" aria-labelledby="examples-title"><h3 id="examples-title">Try a practice example</h3><p class="examples-description">Explore how the agent reviews different assessment scenarios.</p><button id="load-example" class="example-card" type="button"><span class="example-icon" aria-hidden="true">▤</span><span class="example-card-copy"><strong>Aligned Assessment</strong><span>A short position paragraph with matching criteria for reasons and organization.</span><span class="example-action">Load example</span></span></button><p class="examples-note">Loading an example does not initiate an API request. All examples use fictional practice content.</p></section>
-            <p id="generation-note" class="field-help">Checking sends assignment instructions and grading rubric to OpenAI through the Python backend. Student Response is required by the existing form but is not sent to OpenAI or analyzed. No feedback is generated. The application does not save your inputs.</p>
+            <p id="generation-note" class="field-help">Checking sends assignment instructions and grading rubric to OpenAI through the Python backend. Student Response is not sent to OpenAI or analyzed. No feedback is generated. The application does not save your inputs.</p>
             <p id="input-status" class="input-status" role="status" aria-live="polite"></p>
           </form>
         </section>
